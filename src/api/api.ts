@@ -1,4 +1,4 @@
-import { Pokemon, PokemonDB } from "./types.ts";
+import { Pokemon, PokemonDB } from "../types.ts";
 
 export const api = async <T>(
   path: string,
@@ -38,7 +38,6 @@ export const cleanDatabase = async () => {
   const getAllData = await getAllPokemon();
 
   const deleteIds = getAllData.map((pokemon) => pokemon._id);
-  console.log("deleteIds", deleteIds);
 
   if (deleteIds.length > 0) {
     deletePokemon(deleteIds);
@@ -51,5 +50,5 @@ export const uploadPokemon = (pokemonData: Pokemon[]) => {
     body: JSON.stringify(pokemonData),
   };
 
-  api("pokemon", createOptions);
+  api("/pokemon", createOptions);
 };

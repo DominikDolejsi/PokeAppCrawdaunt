@@ -2,10 +2,11 @@
   "version": "5",
   "specifiers": {
     "jsr:@std/assert@^1.0.19": "1.0.19",
-    "jsr:@std/cli@^1.0.30": "1.0.30",
+    "jsr:@std/cli@^1.0.30": "1.0.32",
     "jsr:@std/fmt@^1.0.10": "1.0.10",
     "jsr:@std/internal@^1.0.12": "1.0.14",
     "jsr:@std/internal@^1.0.14": "1.0.14",
+    "jsr:@zod/zod@^4.6.7": "4.6.7",
     "npm:lefthook@2.1.8": "2.1.8",
     "npm:lefthook@^2.1.8": "2.1.8",
     "npm:playwright@*": "1.60.0",
@@ -18,8 +19,8 @@
         "jsr:@std/internal@^1.0.12"
       ]
     },
-    "@std/cli@1.0.30": {
-      "integrity": "769446536522d0417d7127ebcabcafac1ab0ce6766d0eb3fca1d36326fe98d13",
+    "@std/cli@1.0.32": {
+      "integrity": "188b3a100d6202d64e3f5bd3d799c7fa4f6d77f92cc65eb7f641c1fa0aa92a66",
       "dependencies": [
         "jsr:@std/fmt",
         "jsr:@std/internal@^1.0.14"
@@ -33,6 +34,9 @@
     },
     "@std/internal@1.0.14": {
       "integrity": "291516b3d4c35024d6ffbc0a9df5bf4c64116e05b50012cf846710152d2ffdf7"
+    },
+    "@zod/zod@4.6.7": {
+      "integrity": "6706868ce1e1907362e1bf008e298e482723345f0ba4125c43e5b9fd7960b186"
     }
   },
   "npm": {
@@ -127,6 +131,7 @@
     "dependencies": [
       "jsr:@std/assert@^1.0.19",
       "jsr:@std/cli@^1.0.30",
+      "jsr:@zod/zod@^4.6.7",
       "npm:lefthook@^2.1.8",
       "npm:playwright@^1.60.0"
     ]
