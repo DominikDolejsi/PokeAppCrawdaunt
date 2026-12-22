@@ -33,7 +33,10 @@ export const cli = (() => {
       "color: antiquewhite",
     );
   };
-  const errorLog = (text: string, data?: Record<string, string | number>) => {
+  const errorLog = (
+    text: string,
+    data?: Record<string, string | number | undefined>,
+  ) => {
     console.log(`%cERROR: %c${text}`, "color: crimson", "color: antiquewhite");
     if (data) {
       console.dir(data);

@@ -2,7 +2,7 @@ import { Locator, Page } from "playwright";
 import { cli } from "../../cli/cli.ts";
 import { PokemonPageData } from "./pokemon_page.types.ts";
 
-export const createPokemonPage = (page: Page, url: string) => {
+export const createPokemonPage = (page: Page) => {
   const selectors = {
     femaleIcon: "i.icon_female_symbol",
     maleIcon: "i.icon_male_symbol",
@@ -20,7 +20,7 @@ export const createPokemonPage = (page: Page, url: string) => {
     flavorTexts: page.locator("div.version-descriptions"),
   };
 
-  const initialize = async () => {
+  const initialize = async (url: string) => {
     await page.goto(url);
     await page.waitForSelector(selectors.loaded);
   };
@@ -119,8 +119,8 @@ export const createPokemonPage = (page: Page, url: string) => {
     return formText;
   };
 
-  const logErrorData = () => {
-    cli.log.ERROR(`data for error`, { url: url });
+  const logErrorData = (url?: string) => {
+    cli.log.ERROR(`data for error`, { url });
   };
 
   const getTitle = async (locator: Locator): Promise<string> => {
