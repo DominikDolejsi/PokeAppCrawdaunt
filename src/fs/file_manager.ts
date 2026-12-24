@@ -1,17 +1,18 @@
 export const fileManager = (() => {
   const writeImage = async (
+    data: Uint8Array<ArrayBuffer>,
     dirPath: string,
     fileName: string,
-    data: ArrayBuffer,
+    format: string,
   ) => {
     try {
-      await Deno.mkdir(dirPath);
+      await Deno.mkdir(dirPath, { recursive: true });
     } catch (error) {
       if (!(error instanceof Deno.errors.AlreadyExists)) {
         throw error;
       }
     }
-    await Deno.writeFile(`${dirPath}/${fileName}`, new Uint8Array(data), {
+    await Deno.writeFile(`${dirPath}/${fileName}.${format}`, data, {
       create: true,
     });
   };

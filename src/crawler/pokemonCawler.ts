@@ -33,11 +33,10 @@ export async function createPokemonCrawler(
 
     while (pokemonLinks.length > 0) {
       const pokemonLink = pokemonLinks.pop();
-      console.log("Taking link: ", pokemonLink);
       if (!pokemonLink) break;
       await pokemonPage.initialize(pokemonLink);
-      const pokemonPageData = await pokemonPage.getPokemon();
-      pokemonPageData.push(...pokemonPageData);
+      const pokemonData = await pokemonPage.getPokemon();
+      pokemonPageData.push(...pokemonData);
     }
 
     await pokemonPage.deinitialize();

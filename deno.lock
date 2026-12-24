@@ -7,6 +7,7 @@
     "jsr:@std/internal@^1.0.12": "1.0.14",
     "jsr:@std/internal@^1.0.14": "1.0.14",
     "jsr:@zod/zod@^4.6.7": "4.6.7",
+    "npm:@imagemagick/magick-wasm@^0.0.47": "0.0.47",
     "npm:lefthook@2.1.8": "2.1.8",
     "npm:lefthook@^2.1.8": "2.1.8",
     "npm:playwright@*": "1.60.0",
@@ -40,6 +41,9 @@
     }
   },
   "npm": {
+    "@imagemagick/magick-wasm@0.0.47": {
+      "integrity": "sha512-RaFsyqRNx2o6RfLEVdYLoj9HbEG3vO0boZjQoVPBvk4O8rQPjXzeh54ttLDW8RfTj9WGYshtCccs0D+khPsYGQ=="
+    },
     "fsevents@2.3.2": {
       "integrity": "sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==",
       "os": ["darwin"],
@@ -132,6 +136,7 @@
       "jsr:@std/assert@^1.0.19",
       "jsr:@std/cli@^1.0.30",
       "jsr:@zod/zod@^4.6.7",
+      "npm:@imagemagick/magick-wasm@^0.0.47",
       "npm:lefthook@^2.1.8",
       "npm:playwright@^1.60.0"
     ]

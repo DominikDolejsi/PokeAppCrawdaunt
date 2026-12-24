@@ -26,3 +26,7 @@ export const pokemonSchema = z.object({
 });
 
 export type Pokemon = z.infer<typeof pokemonSchema>;
+
+export const pokemonDataSchema = z.array(pokemonSchema);
+
+export type PokemonData = z.infer<typeof pokemonDataSchema>;

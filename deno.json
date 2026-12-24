@@ -5,6 +5,7 @@
     "configure": "lefthook install"
   },
   "imports": {
+    "@imagemagick/magick-wasm": "npm:@imagemagick/magick-wasm@^0.0.47",
     "@std/assert": "jsr:@std/assert@^1.0.19",
     "@std/cli": "jsr:@std/cli@^1.0.30",
     "@zod/zod": "jsr:@zod/zod@^4.6.7",

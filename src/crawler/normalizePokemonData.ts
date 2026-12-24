@@ -1,8 +1,10 @@
 import { generationMapping } from "../types.ts";
 import { PokemonPageData } from "./pages/pokemon_page.types.ts";
 
-export const normalizePokemonData = (rawData: PokemonPageData[]) => {
-  const parsedPokemon: normalizedPokemon[] = rawData.map((rawPokemonData) => {
+export const normalizePokemonData = (
+  rawData: PokemonPageData[],
+): NormalizedData => {
+  const pokemonData: NormalizedPokemonData[] = rawData.map((rawPokemonData) => {
     const name = getName(rawPokemonData.title);
     const index = getIndex(rawPokemonData.title);
     const form = getForm(rawPokemonData.form, name);
@@ -15,7 +17,6 @@ export const normalizePokemonData = (rawData: PokemonPageData[]) => {
     const flavor_text = rawPokemonData.flavorText;
     const type = rawPokemonData.types;
     const artwork = getArtworkFileName(index, name, form);
-    const artworkSrc = rawPokemonData.artworkSrc;
 
     return {
       name,
@@ -27,10 +28,22 @@ export const normalizePokemonData = (rawData: PokemonPageData[]) => {
       flavor_text,
       type,
       artwork,
+    };
+  });
+
+  const imageData: NormalizedImageData[] = rawData.map((rawPokemonData) => {
+    const name = getName(rawPokemonData.title);
+    const index = getIndex(rawPokemonData.title);
+    const form = getForm(rawPokemonData.form, name);
+    const artwork = getArtworkFileName(index, name, form);
+    const artworkSrc = rawPokemonData.artworkSrc;
+    return {
+      artwork,
       artworkSrc,
     };
   });
-  return parsedPokemon;
+
+  return { pokemonData, imageData };
 };
 
 const getName = (title: string): string => {
@@ -88,7 +101,7 @@ const getArtworkFileName = (
   return `${index}-${name.toLowerCase()}${formattedForm}`;
 };
 
-type normalizedPokemon = {
+export type NormalizedPokemonData = {
   name: string;
   index: number;
   category: string;
@@ -98,5 +111,14 @@ type normalizedPokemon = {
   type: string[];
   flavor_text: string[];
   artwork: string;
+};
+
+export type NormalizedImageData = {
+  artwork: string;
   artworkSrc: string;
+};
+
+type NormalizedData = {
+  pokemonData: NormalizedPokemonData[];
+  imageData: NormalizedImageData[];
 };
