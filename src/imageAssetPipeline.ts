@@ -38,14 +38,14 @@ const saveImages = async (imageArray: ImageArrays, fileName: string) => {
 const prepareImageArrays = (imageBuffer: ArrayBuffer): ImageArrays => {
   const imagePng = new Uint8Array(imageBuffer);
   const imageThumbnailPng = imageProcessor.processImage(imagePng, {
-    resize: "64x64",
+    resize: "128x128",
   });
   const imageAvif = imageProcessor.processImage(imagePng, {
     format: MagickFormat.Avif,
   });
   const imageThumbnailAvif = imageProcessor.processImage(imagePng, {
     format: MagickFormat.Avif,
-    resize: "64x64",
+    resize: "128x128",
   });
 
   return {
