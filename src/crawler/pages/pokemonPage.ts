@@ -1,6 +1,6 @@
 import { Locator, Page } from "playwright";
 import { cli } from "../../cli/cli.ts";
-import { PokemonPageData } from "./pokemon_page.types.ts";
+import { PokemonPageData } from "./pokemonPage.types.ts";
 
 export const createPokemonPage = (page: Page) => {
   const selectors = {

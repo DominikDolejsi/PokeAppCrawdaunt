@@ -4,15 +4,33 @@ import { assetRepoManager } from "./assetRepoManager.ts";
 import { NormalizedImageData } from "./crawler/normalizePokemonData.ts";
 import { imageProcessor } from "./imageProcessor.ts";
 import { fileManager } from "./fs/file_manager.ts";
+import { cli } from "./cli/cli.ts";
 
 export const imageAssetPipeline = async (imageData: NormalizedImageData[]) => {
   await assetRepoManager.prepareRepo();
+  let downloadedCounter = 0;
+  let savedCounter = 0;
+  let processedCounter = 0;
+  cli.log.INFO("Started image pipeline");
+
   await Promise.all(imageData.map(async (data) => {
     const imageBuffer = await downloadImage(data.artworkSrc);
+    downloadedCounter += 1;
+    if (downloadedCounter % 10 === 0) {
+      cli.log.INFO(`Downloaded ${downloadedCounter} images`);
+    }
     const imageArrays = prepareImageArrays(imageBuffer);
-
+    processedCounter += 1;
+    if (processedCounter % 10 === 0) {
+      cli.log.INFO(`processedCounter ${processedCounter} images`);
+    }
     await saveImages(imageArrays, data.artwork);
+    savedCounter += 1;
+    if (savedCounter % 10 === 0) {
+      cli.log.INFO(`savedCounter ${savedCounter} images`);
+    }
   }));
+  cli.log.INFO("Image pipeline finished");
 
   await assetRepoManager.updateAssets();
 };

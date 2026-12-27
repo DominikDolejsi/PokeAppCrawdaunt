@@ -1,5 +1,5 @@
 import { generationMapping } from "../types.ts";
-import { PokemonPageData } from "./pages/pokemon_page.types.ts";
+import { PokemonPageData } from "./pages/pokemonPage.types.ts";
 
 export const normalizePokemonData = (
   rawData: PokemonPageData[],

@@ -37,11 +37,12 @@ const main = async () => {
   await imageAssetPipeline(imageData);
   performance.mark("image-pipeline-end");
 
+  performance.mark("data-pipeline-start");
   const sortedPokemonData = sortPokemonData(pokemonData);
   const parsedPokemonData = pokemonDataSchema.parse(sortedPokemonData);
-  console.log(parsedPokemonData);
   await cleanDatabase();
   await createPokemon(parsedPokemonData);
+  performance.mark("data-pipeline-end");
 
   performance.mark("app-end");
   performance.measure("link", "links-start", "links-end");
@@ -51,6 +52,11 @@ const main = async () => {
     "image-pipeline",
     "image-pipeline-start",
     "image-pipeline-end",
+  );
+  performance.measure(
+    "data-pipeline",
+    "data-pipeline-start",
+    "data-pipeline-end",
   );
   performance.measure("app", "app-start", "app-end");
   for (const entry of performance.getEntriesByType("measure")) {

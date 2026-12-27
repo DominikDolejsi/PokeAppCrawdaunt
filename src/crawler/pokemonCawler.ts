@@ -1,6 +1,7 @@
 import { BrowserContext, Page } from "playwright";
-import { createPokemonPage } from "./pages/pokemon_page.ts";
-import { PokemonPageData } from "./pages/pokemon_page.types.ts";
+import { createPokemonPage } from "./pages/pokemonPage.ts";
+import { PokemonPageData } from "./pages/pokemonPage.types.ts";
+import { cli } from "../cli/cli.ts";
 
 export async function createPokemonCrawler(
   urls: string[],
@@ -12,10 +13,13 @@ export async function createPokemonCrawler(
   const pokemonPageData: PokemonPageData[] = [];
 
   async function crawlPokemonData() {
+    cli.log.INFO(`Pokemon crawlinkg started`);
+    cli.log.INFO(`Number of pokemon links: ${pokemonLinks.length}`);
     const tasks = pagePool.map((page) => collectPokemonData(page));
 
     await Promise.all(tasks);
 
+    cli.log.INFO(`Pokemon crawling ended`);
     return pokemonPageData;
   }
 
@@ -33,6 +37,7 @@ export async function createPokemonCrawler(
 
     while (pokemonLinks.length > 0) {
       const pokemonLink = pokemonLinks.pop();
+      cli.log.INFO(`Remaining pokemon searches: ${pokemonLinks.length}`);
       if (!pokemonLink) break;
       await pokemonPage.initialize(pokemonLink);
       const pokemonData = await pokemonPage.getPokemon();

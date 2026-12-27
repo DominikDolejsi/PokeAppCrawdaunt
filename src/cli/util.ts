@@ -9,10 +9,10 @@ export const getArguments = () => {
   // - GUI(B): broswer runs headelss, for debug I want head
   // arguments: --gui, --headed
   // default: false
-  // - startIndex(N): selfexpl
+  // - startIndex(N): selfexp
   // arguments: --start=[], --si=[]
   // default: 1
-  // - endIndex(N): selfexpl
+  // - endIndex(N): when 0 then it will take last index it finds on the web
   // arguments: --end=[], --ei=[]
   // default: 0
   // - debug(B): turns on debug level logs

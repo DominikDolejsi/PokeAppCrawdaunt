@@ -17,7 +17,6 @@ export const createPokedexPage = (page: Page) => {
   const initialize = async () => {
     await page.goto(url.href);
     await waitForSearchResults();
-    await locators.acceptCookies.click();
   };
 
   const deinitialize = async () => {
@@ -44,11 +43,7 @@ export const createPokedexPage = (page: Page) => {
 
   const searchPokemonInRange = async (from: number, to: number) => {
     await toggleAdvancedSearch("Show");
-
-    if (to !== 0) {
-      await locators.maxRange.first().fill(to.toString());
-    }
-
+    await locators.maxRange.first().fill(to.toString());
     await locators.minRange.first().fill(from.toString());
     await locators.advancedSearch.first().click();
     await waitForSearchResults();
@@ -68,11 +63,19 @@ export const createPokedexPage = (page: Page) => {
     return links;
   };
 
+  const getDefaultEndIndex = async () => {
+    await toggleAdvancedSearch("Show");
+    const defaultEndIndex = await locators.maxRange.first().inputValue();
+    const parseEndIndex = Number(defaultEndIndex);
+    return parseEndIndex;
+  };
+
   return {
     page,
     initialize,
     deinitialize,
     getPokemonLinks,
+    getDefaultEndIndex,
     searchPokemonInRange,
   };
 };
